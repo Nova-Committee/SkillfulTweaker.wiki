@@ -1,9 +1,3 @@
-# Table of Contents
-1. [Example](#example)
-2. [Example2](#example2)
-3. [Third Example](#third-example)
-4. [Fourth Example](#fourth-examplehttpwwwfourthexamplecom)
-
 # Skillful Tweaker
 ## 概念和功能
 SkillfulTweaker 是 Skillful 的 CraftTweaker 插件，目前能做到注册新技能、获取已注册技能、获取玩家特定技能学习程度、监听技能等级变化事件、监听/拦截技能经验变化事件。
