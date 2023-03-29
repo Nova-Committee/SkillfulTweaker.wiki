@@ -297,7 +297,7 @@ def getSkillStat(id: string): Skill
 ```
 
 ## 示例脚本
-注册一个id为 “test:test” 的新技能，最大等级为 100，颜色为白色。
+注册一个id为 “test:test” 的新技能，最大等级为 100，显示颜色为白色。
 玩家破坏方块时，该技能获得 1 点经验。
 ```javascript
 import skillful.event.EventManager;
