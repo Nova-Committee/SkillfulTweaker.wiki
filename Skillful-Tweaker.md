@@ -56,6 +56,15 @@ Set the max level of the SkillType, return the Builder；
 def setMaxLevel(maxLevel: int): SkillTypeBuilder
 
 /**
+Set the amount of experience required to level up the skill type at each level, return the Builder;
+The parameter can be an anonymous function,
+which accepts an integer (level)
+and returns another integer (experience required);
+Check the example script for details;
+**/
+def setLevelRequiredXp(required: int => int): SkillTypeBuilder
+
+/**
 Set the color (displayed in the SkillInfo) of the SkillType,
 return the Builder；
 Available colors:
@@ -68,11 +77,6 @@ def setColor(color: string): SkillTypeBuilder
 Generate and return the SkillType；
 **/
 def build(): SkillType
-
-/**
-Currently you cannot customize the required experience to level up in each level;
-It will be defaulted to: XP Required == Level * 10000;\
-**/
 ```
 ### Skill
 #### Introduction
@@ -308,7 +312,9 @@ def getSkillStat(id: string): Skill
 
 ## Example Script
 Register a new SkillType with the id "test:test",
-max level 100, displaying white color.
+max level 100,
+required experience = level * 200,
+displaying white color.
 The player gains 1 experience on the skill when breaking a block.
 ```javascript
 import skillful.event.EventManager;
@@ -324,7 +330,10 @@ import crafttweaker.player.IPlayer;
 val manager as EventManager = EventManager.getInstance();
 
 val testSkill as SkillType = SkillTypeBuilder.create("test:test")
-.setMaxLevel(100).setColor("white").build();
+.setMaxLevel(100).setColor("white")
+.setLevelRequiredXp(function(level as int) {
+    return level * 200;
+}).build();
 
 manager.onSkillRegister(function(event as SkillRegisterEvent) {
     event.addSkill(testSkill);
