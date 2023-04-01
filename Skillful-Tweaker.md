@@ -390,6 +390,13 @@ def create(id: string): SkillTypeBuilder
 def setMaxLevel(maxLevel: int): SkillTypeBuilder
 
 /**
+设置技能类型在各个等级升级需要的经验，并返回 Builder；
+可将一匿名函数传入参数，其接受一个整型（等级），返回另一个整型（需要的经验值）；
+详见示例脚本；
+**/
+def setLevelRequiredXp(required: int => int): SkillTypeBuilder
+
+/**
 设置技能类型的颜色（会影响技能经验条的颜色），并返回 Builder；
 可选的颜色有：
 "blue"、"red"、"green"、"yellow"、"purple"、"white"、"pink"；
@@ -635,7 +642,8 @@ def getSkillStat(id: string): Skill
 ```
 
 ## 示例脚本
-注册一个id为 “test:test” 的新技能，最大等级为 100，显示颜色为白色。
+注册一个id为 “test:test” 的新技能，最大等级为 100，
+升级所需经验为“当前等级 * 200”，显示颜色为白色。
 玩家破坏方块时，该技能获得 1 点经验。
 ```javascript
 import skillful.event.EventManager;
@@ -651,7 +659,10 @@ import crafttweaker.player.IPlayer;
 val manager as EventManager = EventManager.getInstance();
 
 val testSkill as SkillType = SkillTypeBuilder.create("test:test")
-.setMaxLevel(100).setColor("white").build();
+.setMaxLevel(100).setColor("white")
+.setLevelRequiredXp(function(level as int) {
+    return level * 200;
+}).build();
 
 manager.onSkillRegister(function(event as SkillRegisterEvent) {
     event.addSkill(testSkill);
