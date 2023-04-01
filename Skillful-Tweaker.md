@@ -408,11 +408,6 @@ def setColor(color: string): SkillTypeBuilder
 生成 SkillType；
 **/
 def build(): SkillType
-
-/**
-注：目前暂未实现指定技能类型升级时在每一级需要的经验。
-默认为：需要经验 = 等级 * 10000；
-**/
 ```
 ### Skill
 #### 概念
