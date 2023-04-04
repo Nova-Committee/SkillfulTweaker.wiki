@@ -308,6 +308,11 @@ Obtain the corresponding skill instance of the player
 based on the SkillType id passed in;
 **/
 def getSkillStat(id: string): Skill
+
+/**
+Clear the player's SkillInfo cache;
+**/
+def clearSkillInfoCache(): void
 ```
 
 ## Example Script
@@ -643,6 +648,11 @@ def getSkillType(id: string): SkillType
 根据传入的技能类型 id，获取玩家的相应技能实例；
 **/
 def getSkillStat(id: string): Skill
+
+/**
+清除玩家技能信息显示缓存；
+**/
+def clearSkillInfoCache(): void
 ```
 
 ## 示例脚本
